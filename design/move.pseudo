@@ -1,25 +1,73 @@
+#
 # Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+# Game: The Curse of the Enchanted Kingdom
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+# TODO 1: Identify information needed for movement
 
-# TODO 2: Prompt for and receive the player's movement command.
+SET current_room TO "Grand Entrance"
+SET inventory TO an empty list
+SET required_items TO 6
+SET game_over TO FALSE
+SET room_connections USING the game map
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+# TODO 6: Repeat gameplay until the game ends
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+WHILE game_over IS FALSE
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+    OUTPUT current_room
+    OUTPUT inventory
+    OUTPUT available directions from current_room
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+    # TODO 2: Receive the player's command
+
+    OUTPUT "Enter a command: go North, South, East, or West, or get an item."
+    INPUT player_command
+
+    IF player_command is a movement command THEN
+
+        SET direction TO the requested direction
+
+        # TODO 3: Validate requested movement
+
+        IF direction exists in room_connections for current_room THEN
+
+            # TODO 4: Process valid movement
+
+            SET current_room TO the connected room
+            OUTPUT "You have entered " + current_room
+
+            IF current_room IS "Dark Throne Room" THEN
+
+                IF inventory contains all 6 required items THEN
+                    OUTPUT "Congratulations! You defeated Morgana and saved the kingdom!"
+                ELSE
+                    OUTPUT "Morgana has defeated you. Game over!"
+                END IF
+
+                SET game_over TO TRUE
+
+            END IF
+
+        ELSE
+
+            # TODO 5: Process invalid movement
+
+            OUTPUT "Invalid direction. You cannot move that way."
+            OUTPUT "You are still in " + current_room
+
+        END IF
+
+    ELSE IF player_command is an item collection command THEN
+
+        PROCESS item collection using get-item pseudocode
+
+    ELSE
+
+        OUTPUT "Invalid command. Please try again."
+
+    END IF
+
+END WHILE
+
+OUTPUT "Thank you for playing!"
+
